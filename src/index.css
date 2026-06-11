@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS custom properties (dark default) ── */
+:root {
+  --bg:       #0D1117;
+  --card:     #161B22;
+  --card2:    #1C2128;
+  --border:   #30363D;
+  --muted:    #7D8590;
+  --text:     #E6EDF3;
+  --text-dim: #8B949E;
+  --amber:    #F59E0B;
+  --danger:   #FB7185;
+  --warning:  #FB923C;
+  --success:  #34D399;
+  --primary:  #F59E0B;
+}
+
+[data-theme="light"] {
+  --bg:       #F6F8FA;
+  --card:     #FFFFFF;
+  --card2:    #F0F2F5;
+  --border:   #D0D7DE;
+  --muted:    #656D76;
+  --text:     #1F2328;
+  --text-dim: #656D76;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Utility classes ── */
+.mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+.sharp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.sharp-card-2 {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── Focus ring ── */
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* ── Inputs ── */
+.sharp-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 10px;
+  font-size: 13px;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+.sharp-input:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+.sharp-input::placeholder { color: var(--muted); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+.btn-primary {
+  background: var(--amber);
+  color: #0D1117;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--card2); }
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+.btn-danger:hover { background: rgba(251,113,133,0.1); }
+
+/* ── Table ── */
+.sharp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.sharp-table th {
+  background: var(--card2);
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.sharp-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.sharp-table tr:last-child td { border-bottom: none; }
+.sharp-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Save indicator ── */
+.save-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ── Spinner ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Grid input cells ── */
+.slot-cell {
+  min-width: 56px;
+  text-align: center;
+}
+.slot-cell input {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  text-align: center;
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  padding: 2px 4px;
+}
+.slot-cell input:focus { outline: 1px solid var(--amber); border-radius: 2px; }
+.slot-jumlah {
+  color: var(--success);
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+/* ── Navbar ── */
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.15s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); background: var(--card2); }
+.nav-tab.active { color: var(--text); background: var(--card2); border: 1px solid var(--border); }
+
+/* ── Stat card ── */
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+/* ── Pulse dot ── */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.pulse-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Mobile bottom nav ── */
+@media (max-width: 768px) {
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 50;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    font-size: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .bottom-nav-item.active { color: var(--amber); }
+  .main-content { padding-bottom: 72px; }
+  .top-nav { display: none; }
+}
+
+@media (min-width: 769px) {
+  .bottom-nav { display: none; }
+  .main-content { padding-bottom: 0; }
+}
+
+/* ── Screenshot area ── */
+#screenshot-area {
+  background: var(--bg);
+}
+
+/* ── Select override ── */
+select.sharp-input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237D8590' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 28px;
+}
+
+/* ── Mobile input grid ── */
+@media (max-width: 768px) {
+  .grid-header-mobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .slot-cell input {
+    font-size: 14px !important;
+    padding: 4px !important;
+  }
+  .sharp-table td, .sharp-table th {
+    padding: 5px 6px;
+  }
+}
+
+/* ── Print styles (for modal print) ── */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    padding: 20px;
+  }
+  #print-area .sharp-table th { background: #f0f0f0 !important; }
+  #print-area .sharp-table td,
+  #print-area .sharp-table th { color: black !important; border-color: #ccc !important; }
+  @page { margin: 1.5cm; size: A4 portrait; }
+}
+
+/* ── Realtime status indicator ── */
+.rt-connected    { color: var(--success); }
+.rt-disconnected { color: var(--danger); }
+.rt-connecting   { color: var(--muted); }
+
+/* ── Active nav tab accent line ── */
+.nav-tab.active {
+  border-bottom: 2px solid var(--amber) !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+/* ── Stat card hover ── */
+.stat-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+/* ── Sticky model column in grid ── */
+.model-col-sticky {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--card);
+}
+
+/* ── Transition for theme switch ── */
+body, .sharp-card, .stat-card, input, select {
+  transition: background 0.2s, color 0.15s, border-color 0.15s;
+}

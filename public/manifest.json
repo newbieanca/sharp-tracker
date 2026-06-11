@@ -1,0 +1,15 @@
+{
+  "name": "SHARP Production Tracker",
+  "short_name": "SPT WM",
+  "description": "PT Sharp Electronics Indonesia — WM Division Production Tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D1117",
+  "theme_color": "#F59E0B",
+  "orientation": "any",
+  "icons": [
+    { "src": "/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "screenshots": [],
+  "categories": ["productivity", "business"]
+}
